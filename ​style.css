@@ -44,7 +44,7 @@ body::before {
 .navbar {
     background: rgba(9, 13, 22, 0.92);
     backdrop-filter: blur(8px);
-    color: #fff;
+    color: #8ccef1;
     padding: 15px 5%;
     display: flex;
     justify-content: space-between;
@@ -81,13 +81,13 @@ body::before {
     border: 1px solid var(--border);
     outline: none;
     background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    color: #85bfe6;
     width: 200px;
     transition: 0.3s;
 }
 
 .search-box input::placeholder {
-    color: #cbd5e1;
+    color: #a8c7ed;
 }
 
 .search-box input:focus {
@@ -101,13 +101,13 @@ body::before {
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: #cbd5e1;
+    color: #9dbfe9;
 }
 
 .icon-btn {
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border);
-    color: #fff;
+    color: #cfa1a1;
     width: 42px;
     height: 42px;
     border-radius: 50%;
@@ -131,7 +131,7 @@ body::before {
     top: -4px;
     right: -4px;
     background: var(--danger);
-    color: #fff;
+    color: #cb9d9d;
     font-size: 0.75rem;
     font-weight: bold;
     padding: 2px 6px;
@@ -148,7 +148,7 @@ body::before {
     align-items: center;
     justify-content: center;
     text-align: center;
-    color: #fff;
+    color: #d2a0a0;
     padding: 20px;
 }
 
@@ -161,7 +161,7 @@ body::before {
 
 .hero-overlay p {
     font-size: 1.2rem;
-    color: #e2e8f0;
+    color: #89a4c7;
     margin-bottom: 20px;
 }
 
@@ -176,7 +176,7 @@ body::before {
     padding: 10px 22px;
     border-radius: 30px;
     text-decoration: none;
-    color: #fff;
+    color: #e8a0a0;
     font-weight: 700;
     display: inline-flex;
     align-items: center;
@@ -207,7 +207,7 @@ body::before {
     padding: 10px 26px;
     border: 2px solid var(--accent);
     background: rgba(19, 25, 38, 0.85);
-    color: #fff;
+    color: hsl(0, 45%, 76%);
     border-radius: 12px;
     font-weight: 700;
     cursor: pointer;
@@ -217,7 +217,7 @@ body::before {
 
 .tab-btn.active, .tab-btn:hover {
     background: var(--accent);
-    color: #fff;
+    color: #da9191;
     transform: translateY(-2px);
 }
 
@@ -235,7 +235,7 @@ body::before {
 
 .sub-tab-btn.active, .sub-tab-btn:hover {
     background: var(--accent);
-    color: #fff;
+    color: #d28383;
     border-color: var(--accent);
 }
 
@@ -273,7 +273,7 @@ body::before {
     top: 12px;
     right: 12px;
     background: var(--danger);
-    color: #fff;
+    color: #e19d9d;
     padding: 4px 12px;
     border-radius: 20px;
     font-size: 0.8rem;
@@ -305,7 +305,7 @@ body::before {
     font-size: 1.15rem;
     font-weight: 700;
     margin: 5px 0;
-    color: #fff;
+    color: #d39c9c;
 }
 
 .price-box {
@@ -337,7 +337,7 @@ body::before {
     border-radius: 8px;
     border: 1px solid var(--border);
     background: #0b0f19;
-    color: #fff;
+    color: #efbebe;
     font-weight: 600;
 }
 
@@ -346,7 +346,7 @@ body::before {
     width: 100%;
     padding: 12px;
     background: var(--accent);
-    color: #fff;
+    color: #d29494;
     border: none;
     border-radius: 10px;
     font-weight: 700;
