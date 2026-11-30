@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al.sharawy store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر العلوي -->
+    <header class="navbar">
+        <div class="nav-brand">
+            <h1 id="store-title">Al.sharawy store</h1>
+        </div>
+        <div class="nav-actions">
+            <!-- زر البحث -->
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="ابحث عن منتج...">
+                <i class="fas fa-search"></i>
+            </div>
+            <!-- أيقونة السلة -->
+            <button class="icon-btn cart-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge" id="cart-count">0</span>
+            </button>
+            <!-- أيقونة الترس (لوحة التحكم) -->
+            <button class="icon-btn settings-btn" onclick="openAdminModal()" title="لوحة الإدارة">
+                <i class="fas fa-cog"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- البنر الرئيسي (خلفية البراند) -->
+    <section class="hero-banner" id="hero-banner">
+        <div class="hero-overlay">
+            <h2 id="hero-heading">Al.sharawy store</h2>
+            <p id="hero-subtitle">أحدث صيحات الموضة والاستريت وير بأعلى خامة</p>
+            <div class="hero-socials">
+                <a id="hero-whatsapp" href="#" target="_blank" class="social-pill whatsapp"><i class="fab fa-whatsapp"></i> تواصل واتساب</a>
+                <a id="hero-facebook" href="#" target="_blank" class="social-pill facebook"><i class="fab fa-facebook-f"></i> صفحتنا على فيسبوك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط الأقسام والاختصارات -->
+    <section class="categories-section">
+        <div class="main-tabs">
+            <button class="tab-btn active" onclick="selectMainCategory('الكل', this)">الكل</button>
+            <button class="tab-btn" onclick="selectMainCategory('رجالي', this)">رجالي</button>
+            <button class="tab-btn" onclick="selectMainCategory('حريمي', this)">حريمي</button>
+            <button class="tab-btn" onclick="selectMainCategory('أطفالي', this)">أطفالي</button>
+            <button class="tab-btn" onclick="selectMainCategory('اكسسوارات', this)">اكسسوارات</button>
+        </div>
+
+        <!-- الاختصارات الفرعية الديناميكية -->
+        <div class="sub-tabs" id="sub-categories-bar">
+            <!-- يتم توليدها تلقائياً حسب القسم المختار -->
+        </div>
+    </section>
+
+    <!-- عرض المنتجات -->
+    <main class="products-container">
+        <div class="products-grid" id="products-grid">
+            <!-- يتم عرض المنتجات هنا -->
+        </div>
+    </main>
+
+    <!-- الفوتر (أسفل الصفحة) -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>Al.sharawy store</h3>
+            <p id="footer-note">جميع الحقوق محفوظة لمتجر الشعراوي ستور</p>
+            <div class="footer-links">
+                <a id="footer-wa" href="#" target="_blank"><i class="fab fa-whatsapp"></i> <span id="footer-wa-text">واتساب</span></a>
+                <a id="footer-fb" href="#" target="_blank"><i class="fab fa-facebook"></i> فيسبوك</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة فاتورة المشتريات (عربة التسوق) -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content cart-modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-receipt"></i> فاتورة مشترياتك</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-body" id="cart-items">
+                <!-- عناصر السلة -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>المجموع الفرعي:</span>
+                    <span id="cart-subtotal">0 ج.م</span>
+                </div>
+                <div class="summary-row discount-row" id="qty-discount-row" style="display:none; color: #10b981;">
+                    <span>خصم الكمية التلقائي:</span>
+                    <span id="cart-qty-discount">-0 ج.م</span>
+                </div>
+                <div class="summary-row total-row">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="cart-total">0 ج.م</span>
+                </div>
+            </div>
+            <!-- بيانات العميل لإتمام الطلب -->
+            <form id="checkout-form" class="checkout-form" onsubmit="submitOrder(event)">
+                <h4>بيانات التوصيل</h4>
+                <input type="text" id="cust-name" placeholder="الاسم بالكامل" required>
+                <input type="tel" id="cust-phone" placeholder="رقم الموبايل / واتساب" required>
+                <input type="text" id="cust-gov" placeholder="المحافظة" required>
+                <input type="text" id="cust-address" placeholder="العنوان بالتفصيل" required>
+                <button type="submit" class="btn-primary w-100">تأكيد الطلب وإرسال الفاتورة <i class="fab fa-whatsapp"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل دخول الإدارة -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content login-box">
+            <div class="modal-header">
+                <h3><i class="fas fa-lock"></i> دخول الإدارة</h3>
+                <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+            </div>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <input type="text" id="admin-user" required placeholder="أدخل اسم المستخدم">
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="admin-pass" required placeholder="أدخل كلمة المرور">
+                </div>
+                <p id="login-error" class="error-msg"></p>
+                <button type="submit" class="btn-primary w-100">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- لوحة تحكم الإدارة الشاملة -->
+    <div id="admin-panel" class="admin-overlay" style="display: none;">
+        <div class="admin-container">
+            <div class="admin-sidebar">
+                <div class="admin-logo">
+                    <h2>لوحة الإدارة</h2>
+                    <span>Al.sharawy store</span>
+                </div>
+                <nav class="admin-nav">
+                    <button class="admin-nav-btn active" onclick="switchAdminTab('dashboard', this)"><i class="fas fa-chart-line"></i> التقارير والأرباح</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('products', this)"><i class="fas fa-tshirt"></i> إدارة المنتجات</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('discounts', this)"><i class="fas fa-tags"></i> الخصومات التلقائية</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('orders', this)"><i class="fas fa-users"></i> العملاء والطلبات</button>
+                    <button class="admin-nav-btn" onclick="switchAdminTab('settings', this)"><i class="fas fa-palette"></i> إعدادات الخلفية والتواصل</button>
+                </nav>
+                <button class="btn-danger logout-btn" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> خروج للمتجر</button>
+            </div>
+
+            <div class="admin-main">
+                <!-- تبويب 1: التقارير والأرباح -->
+                <div id="tab-dashboard" class="admin-tab active">
+                    <h2>التقارير العامة والأرباح</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-coins"></i>
+                            <div>
+                                <span>إجمالي المبيعات</span>
+                                <h3 id="stat-revenue">0 ج.م</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card profit-card">
+                            <i class="fas fa-wallet"></i>
+                            <div>
+                                <span>صافي الأرباح</span>
+                                <h3 id="stat-profit">0 ج.م</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div>
+                                <span>عدد الطلبات</span>
+                                <h3 id="stat-orders">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-box-open"></i>
+                            <div>
+                                <span>المنتجات المتاحة</span>
+                                <h3 id="stat-products">0</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تبويب 2: إدارة المنتجات (إضافة / تعديل / حذف) -->
+                <div id="tab-products" class="admin-tab">
+                    <h2 id="product-form-title">إضافة منتج جديد</h2>
+                    <form id="product-form" class="admin-form" onsubmit="saveProduct(event)">
+                        <input type="hidden" id="edit-product-id">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اسم المنتج</label>
+                                <input type="text" id="prod-name" required placeholder="مثال: سويت شيرت بوكس فيت">
+                            </div>
+                            <div class="form-group">
+                                <label>القسم الرئيسي</label>
+                                <select id="prod-main-cat" onchange="updateAdminSubCats()" required>
+                                    <option value="رجالي">رجالي</option>
+                                    <option value="حريمي">حريمي</option>
+                                    <option value="أطفالي">أطفالي</option>
+                                    <option value="اكسسوارات">اكسسوارات</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>النوع / الاختصار</label>
+                                <select id="prod-sub-cat" required></select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>سعر الشراء (التكلفة)</label>
+                                <input type="number" id="prod-cost" required min="0" placeholder="ج.م">
+                            </div>
+                            <div class="form-group">
+                                <label>سعر البيع الأساسي</label>
+                                <input type="number" id="prod-price" required min="0" placeholder="ج.م">
+                            </div>
+                            <div class="form-group">
+                                <label>الحد الأقصى للطلب (قطع)</label>
+                                <input type="number" id="prod-max" required min="1" value="10">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>المقاسات المتاحة (افصل بفاصلة)</label>
+                                <input type="text" id="prod-sizes" required placeholder="مثال: M, L, XL, XXL">
+                            </div>
+                            <div class="form-group">
+                                <label>نوع الخصم المباشر على القطعة</label>
+                                <select id="prod-disc-type">
+                                    <option value="none">بدون خصم</option>
+                                    <option value="percent">نسبة مئوية (%)</option>
+                                    <option value="fixed">مبلغ نقدي (ج.م)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>قيمة الخصم المباشر</label>
+                                <input type="number" id="prod-disc-val" min="0" value="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>صورة المنتج (اختر صورة من جهازك أو هاتفك)</label>
+                            <input type="file" id="prod-image-file" accept="image/*" onchange="previewProductImage(event)">
+                            <div id="image-preview-box" style="margin-top: 10px; display: none;">
+                                <img id="image-preview" src="" alt="معاينة" style="max-height: 120px; border-radius: 8px;">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="save-prod-btn">حفظ المنتج</button>
+                            <button type="button" class="btn-secondary" id="cancel-edit-btn" style="display:none;" onclick="resetProductForm()">إلغاء التعديل</button>
+                        </div>
+                    </form>
+
+                    <h3 style="margin-top: 30px;">قائمة المنتجات الحالية</h3>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>الاسم</th>
+                                    <th>القسم</th>
+                                    <th>الشراء / البيع</th>
+                                    <th>الخصم</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- تبويب 3: الخصومات التلقائية على عدد القطع -->
+                <div id="tab-discounts" class="admin-tab">
+                    <h2>إعدادات الخصم التلقائي على عدد القطع</h2>
+                    <p class="desc-text">يتم تطبيق هذا الخصم تلقائياً في فاتورة العميل عند شراء عدد قطع يساوي أو يتجاوز الحد المحدد.</p>
+                    <form class="admin-form" onsubmit="saveBulkDiscount(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>تفعيل خصم الكمية</label>
+                                <select id="bulk-active">
+                                    <option value="true">مفعل</option>
+                                    <option value="false">معطل</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>الحد الأدنى لعدد القطع</label>
+                                <input type="number" id="bulk-min-qty" min="2" value="3" required>
+                            </div>
+                            <div class="form-group">
+                                <label>نوع الخصم</label>
+                                <select id="bulk-type">
+                                    <option value="percent">نسبة مئوية (%)</option>
+                                    <option value="fixed">مبلغ نقدي (ج.م)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>قيمة الخصم</label>
+                                <input type="number" id="bulk-val" min="0" value="10" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">حفظ إعدادات الخصم</button>
+                    </form>
+                </div>
+
+                <!-- تبويب 4: إدارة العملاء والطلبات -->
+                <div id="tab-orders" class="admin-tab">
+                    <h2>إدارة العملاء والطلبات</h2>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم الطلب</th>
+                                    <th>بيانات العميل</th>
+                                    <th>العنوان (الوجهة)</th>
+                                    <th>المشتريات</th>
+                                    <th>الإجمالي والربح</th>
+                                    <th>إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-list"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- تبويب 5: إعدادات الخلفية والتواصل -->
+                <div id="tab-settings" class="admin-tab">
+                    <h2>تعديل الخلفية وبيانات التواصل</h2>
+                    <form class="admin-form" onsubmit="saveStoreSettings(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>اسم المتجر الرئيسي</label>
+                                <input type="text" id="set-store-name" value="Al.sharawy store" required>
+                            </div>
+                            <div class="form-group">
+                                <label>العنوان الفرعي في الخلفية</label>
+                                <input type="text" id="set-hero-sub" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>رقم الواتساب (بالكود الدولي مثال: 2010xxxxxxxx)</label>
+                                <input type="text" id="set-whatsapp" required>
+                            </div>
+                            <div class="form-group">
+                                <label>رابط صفحة الفيسبوك</label>
+                                <input type="url" id="set-facebook" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>نص إضافي في أسفل الصفحة (الفوتر)</label>
+                            <input type="text" id="set-footer-note">
+                        </div>
+                        <div class="form-group">
+                            <label>تغيير صورة خلفية البراند (من جهازك)</label>
+                            <input type="file" id="set-bg-file" accept="image/*" onchange="previewBgImage(event)">
+                        </div>
+                        <button type="submit" class="btn-primary">حفظ التعديلات</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
